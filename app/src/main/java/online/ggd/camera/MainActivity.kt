@@ -6,6 +6,7 @@ import android.content.pm.PackageManager
 import android.os.Bundle
 import android.provider.MediaStore
 import android.view.Gravity
+import android.view.ViewGroup
 import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
 import androidx.camera.core.*
@@ -26,6 +27,8 @@ class MainActivity : AppCompatActivity() {
     private val executor = Executors.newSingleThreadExecutor()
     private val permissionCode = 41
 
+    private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         makeUi()
@@ -36,42 +39,39 @@ class MainActivity : AppCompatActivity() {
     private fun makeUi() {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(16, 12, 16, 16)
+            setPadding(dp(16), dp(12), dp(16), dp(12))
             setBackgroundColor(0xFF101214.toInt())
         }
         root.addView(TextView(this).apply {
             text = "GG Камера"
             textSize = 26f
             gravity = Gravity.CENTER
-            setTextColor(-1)
-            setPadding(0, 8, 0, 12)
-        })
-        val row = LinearLayout(this).apply { gravity = Gravity.CENTER }
-        fun button(label: String, action: () -> Unit) = Button(this).apply {
-            text = label
-            isAllCaps = false
-            setOnClickListener { action() }
-        }
-        row.addView(button("Сменить камеру") { front = !front; startCamera() }, LinearLayout.LayoutParams(0, 58, 1f))
-        row.addView(button("Снять фото") { takePhoto() }, LinearLayout.LayoutParams(0, 58, 1f))
-        row.addView(button("Галерея") { startActivity(android.content.Intent(this, GalleryActivity::class.java)) }, LinearLayout.LayoutParams(0, 58, 1f))
-        root.addView(row)
+            setTextColor(0xFFFFFFFF.toInt())
+            setPadding(0, dp(8), 0, dp(12))
+        }, LinearLayout.LayoutParams(-1, ViewGroup.LayoutParams.WRAP_CONTENT))
+
         previewView = PreviewView(this)
         root.addView(previewView, LinearLayout.LayoutParams(-1, 0, 1f))
+
         info = TextView(this).apply {
             text = "Запуск камеры…"
             textSize = 14f
             gravity = Gravity.CENTER
             setTextColor(0xFFB8C2C8.toInt())
-            setPadding(0, 10, 0, 4)
+            includeFontPadding = true
+            setPadding(dp(4), dp(8), dp(4), dp(4))
         }
-        root.addView(info)
+        root.addView(info, LinearLayout.LayoutParams(-1, ViewGroup.LayoutParams.WRAP_CONTENT))
+
         val zoomText = TextView(this).apply {
             text = "Приближение"
+            textSize = 14f
             gravity = Gravity.CENTER
-            setTextColor(-1)
+            setTextColor(0xFFFFFFFF.toInt())
+            includeFontPadding = true
+            setPadding(0, dp(2), 0, dp(2))
         }
-        root.addView(zoomText)
+        root.addView(zoomText, LinearLayout.LayoutParams(-1, ViewGroup.LayoutParams.WRAP_CONTENT))
         root.addView(SeekBar(this).apply {
             max = 100
             setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
@@ -84,7 +84,34 @@ class MainActivity : AppCompatActivity() {
                 override fun onStartTrackingTouch(bar: SeekBar?) {}
                 override fun onStopTrackingTouch(bar: SeekBar?) {}
             })
-        })
+        }, LinearLayout.LayoutParams(-1, dp(40)))
+
+        val row = LinearLayout(this).apply {
+            gravity = Gravity.CENTER
+            orientation = LinearLayout.HORIZONTAL
+        }
+        fun button(label: String, action: () -> Unit) = Button(this).apply {
+            text = label
+            isAllCaps = false
+            textSize = 13f
+            setTextColor(0xFFFFFFFF.toInt())
+            includeFontPadding = true
+            gravity = Gravity.CENTER
+            maxLines = 2
+            minLines = 1
+            setPadding(dp(4), dp(4), dp(4), dp(4))
+            minHeight = dp(52)
+            backgroundTintList = android.content.res.ColorStateList.valueOf(0xFF39434B.toInt())
+            setOnClickListener { action() }
+        }
+        row.addView(button("Сменить камеру") { front = !front; startCamera() },
+            LinearLayout.LayoutParams(0, dp(56), 1f).apply { marginEnd = dp(4) })
+        row.addView(button("Снять фото") { takePhoto() },
+            LinearLayout.LayoutParams(0, dp(56), 1f).apply { marginStart = dp(2); marginEnd = dp(2) })
+        row.addView(button("Галерея") { startActivity(android.content.Intent(this, GalleryActivity::class.java)) },
+            LinearLayout.LayoutParams(0, dp(56), 1f).apply { marginStart = dp(4) })
+        root.addView(row, LinearLayout.LayoutParams(-1, dp(60)))
+
         setContentView(root)
     }
 
