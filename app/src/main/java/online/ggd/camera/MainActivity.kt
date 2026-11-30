@@ -46,8 +46,6 @@ class MainActivity : AppCompatActivity() {
             setTextColor(-1)
             setPadding(0, 8, 0, 12)
         })
-        previewView = PreviewView(this)
-        root.addView(previewView, LinearLayout.LayoutParams(-1, 0, 1f))
         val row = LinearLayout(this).apply { gravity = Gravity.CENTER }
         fun button(label: String, action: () -> Unit) = Button(this).apply {
             text = label
@@ -58,6 +56,8 @@ class MainActivity : AppCompatActivity() {
         row.addView(button("Снять фото") { takePhoto() }, LinearLayout.LayoutParams(0, 58, 1f))
         row.addView(button("Галерея") { startActivity(android.content.Intent(this, GalleryActivity::class.java)) }, LinearLayout.LayoutParams(0, 58, 1f))
         root.addView(row)
+        previewView = PreviewView(this)
+        root.addView(previewView, LinearLayout.LayoutParams(-1, 0, 1f))
         info = TextView(this).apply {
             text = "Запуск камеры…"
             textSize = 14f
