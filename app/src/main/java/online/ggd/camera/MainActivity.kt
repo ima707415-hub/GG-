@@ -36,7 +36,7 @@ class MainActivity : AppCompatActivity() {
     private fun makeUi() {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(16, 12, 16, 36)
+            setPadding(16, 12, 16, 112)
             setBackgroundColor(0xFF101214.toInt())
         }
         root.addView(TextView(this).apply {
