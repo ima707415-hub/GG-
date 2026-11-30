@@ -45,7 +45,7 @@ class GalleryActivity : AppCompatActivity() {
             override fun getItemId(position: Int) = position.toLong()
             override fun getView(position: Int, old: View?, parent: ViewGroup): View {
                 val image = (old as? ImageView) ?: ImageView(this@GalleryActivity).apply {
-                    layoutParams = GridView.LayoutParams(-1, 140)
+                    layoutParams = ViewGroup.LayoutParams(-1, 140)
                     scaleType = ImageView.ScaleType.CENTER_CROP
                 }
                 image.setImageURI(photos[position])
