@@ -36,7 +36,7 @@ class MainActivity : AppCompatActivity() {
     private fun makeUi() {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(16, 12, 16, 112)
+            setPadding(16, 12, 16, 16)
             setBackgroundColor(0xFF101214.toInt())
         }
         root.addView(TextView(this).apply {
@@ -48,6 +48,16 @@ class MainActivity : AppCompatActivity() {
         })
         previewView = PreviewView(this)
         root.addView(previewView, LinearLayout.LayoutParams(-1, 0, 1f))
+        val row = LinearLayout(this).apply { gravity = Gravity.CENTER }
+        fun button(label: String, action: () -> Unit) = Button(this).apply {
+            text = label
+            isAllCaps = false
+            setOnClickListener { action() }
+        }
+        row.addView(button("Сменить камеру") { front = !front; startCamera() }, LinearLayout.LayoutParams(0, 58, 1f))
+        row.addView(button("Снять фото") { takePhoto() }, LinearLayout.LayoutParams(0, 58, 1f))
+        row.addView(button("Галерея") { startActivity(android.content.Intent(this, GalleryActivity::class.java)) }, LinearLayout.LayoutParams(0, 58, 1f))
+        root.addView(row)
         info = TextView(this).apply {
             text = "Запуск камеры…"
             textSize = 14f
@@ -75,16 +85,6 @@ class MainActivity : AppCompatActivity() {
                 override fun onStopTrackingTouch(bar: SeekBar?) {}
             })
         })
-        val row = LinearLayout(this).apply { gravity = Gravity.CENTER }
-        fun button(label: String, action: () -> Unit) = Button(this).apply {
-            text = label
-            isAllCaps = false
-            setOnClickListener { action() }
-        }
-        row.addView(button("Сменить камеру") { front = !front; startCamera() }, LinearLayout.LayoutParams(0, 58, 1f))
-        row.addView(button("Снять фото") { takePhoto() }, LinearLayout.LayoutParams(0, 58, 1f))
-        row.addView(button("Галерея") { startActivity(android.content.Intent(this, GalleryActivity::class.java)) }, LinearLayout.LayoutParams(0, 58, 1f))
-        root.addView(row)
         setContentView(root)
     }
 
